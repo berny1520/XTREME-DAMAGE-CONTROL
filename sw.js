@@ -1,4 +1,4 @@
-const CACHE="xtreme-damage-control-pro-v5-install-fix";
+const CACHE="xtreme-damage-control-v7-completa";
 const ASSETS=["./","./index.html","./manifest.json","./xtreme-logo.png","./icon-192.png","./icon-512.png"];
 self.addEventListener("install",e=>{
  e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting()));
