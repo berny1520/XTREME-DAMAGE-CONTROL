@@ -1,0 +1,60 @@
+XTREME DAMAGE CONTROL · INSTALACIÓN PWA
+
+ESTA ES LA VERSIÓN PARA PUBLICAR.
+No envíes index.html solo. Debes publicar la carpeta completa por HTTPS.
+
+ARCHIVOS NECESARIOS
+- index.html
+- manifest.json
+- sw.js
+- icon-192.png
+- icon-512.png
+- xtreme-logo.png
+
+SINCRONIZACIÓN
+Endpoint preconfigurado:
+https://script.google.com/macros/s/AKfycbyt-4DBwzKRxvu1G7pTRbTA-NT33UNqkUbd5LgG9REM9Dd14QHzZgJQLZ2dsi8lArng/exec
+
+ACCESOS
+- Usuario terreno: Ingreso Terreno.
+- Administrador: Dashboard + registros + edición + configuración.
+- PIN inicial: 2468.
+- Cambia el PIN desde Configuración PRO.
+
+ANDROID
+1. Envía al usuario el enlace HTTPS.
+2. Abrir en Google Chrome.
+3. Tocar “Instalar APP”.
+4. Confirmar instalación.
+5. Queda el icono DAMAGE CONTROL en el teléfono.
+
+IPHONE
+1. Abrir el enlace en Safari.
+2. Compartir.
+3. Agregar a pantalla de inicio.
+4. Agregar.
+
+OFFLINE
+- La primera vez debe abrirse con internet.
+- Los archivos de la APP quedan cacheados.
+- Los registros se guardan localmente en IndexedDB.
+- Si no hay internet quedan pendientes.
+- Al recuperar internet la APP intenta sincronizar automáticamente.
+
+IMPORTANTE
+Para que TODOS los usuarios alimenten la misma base, la app debe publicarse en
+una URL HTTPS única y todos deben usar esa misma URL.
+
+
+ACTUALIZACIÓN V3
+- Nombre corregido definitivamente a XTREME DAMAGE CONTROL.
+- Selector de Familia de equipo.
+- Selector dependiente de N° / Código de equipo.
+- Al seleccionar una familia se cargan automáticamente los códigos disponibles.
+- La relación familia/código puede ampliarse en FLOTA_POR_FAMILIA dentro de index.html.
+
+ACTUALIZACIÓN V4 - INFORME PDF
+- En Dashboard, cada registro tiene botón PDF.
+- El informe incluye identificación, familia y número de equipo, estado, severidad, daño, acción, todas las fotografías y firma del operador.
+- En Android/iPhone/PC se abre la impresión del sistema: elegir Guardar como PDF / Imprimir a PDF.
+- Las fotos permanecen asociadas al registro local y también viajan en la sincronización existente.
