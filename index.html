@@ -118,8 +118,8 @@ th,td{padding:10px;border-bottom:1px solid #2a2a2a;text-align:left;vertical-alig
 
  <section id="field" class="view active">
   <div class="installCard no-print">
-    <div><strong>📲 Instalar XTREME DAMAGE CONTROL</strong><span>Instálala una vez y quedará como icono en la pantalla del teléfono. Después puede usarse sin internet.</span></div>
-    <button id="installBtn" class="btn primary" type="button">Instalar APP</button>
+    <div><strong>📲 Instalar XTREME DAMAGE CONTROL</strong><span>Para instalarla como APP debe abrirse desde una dirección HTTPS. La app detectará automáticamente si tu navegador permite instalarla.</span></div>
+    <div style="min-width:220px"><button id="installBtn" class="btn primary" type="button" style="width:100%">Instalar APP</button><div id="installStatus" class="small" style="margin-top:7px;text-align:center"></div></div>
   </div>
   <div class="hero"><div class="heroMain"><div class="kicker">MODO TERRENO</div><h2>Ingreso rápido de información</h2><p>El usuario solo registra. No puede ver, editar ni eliminar registros anteriores.</p></div><div class="heroSide"><b id="pendingField">0</b><span>pendientes de sincronización</span></div></div>
 
@@ -356,39 +356,113 @@ window.addEventListener('afterprint',()=>{
   const rep=$('pdfReport'); if(rep){rep.style.display='none';rep.innerHTML=''}
 });
 
-// PWA / INSTALACIÓN POR USUARIO
+// PWA / INSTALACIÓN POR USUARIO - V5
 let deferredInstallPrompt=null;
+
+function isIOS(){
+  return /iphone|ipad|ipod/i.test(navigator.userAgent);
+}
+function isStandalone(){
+  return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+}
+function secureForPWA(){
+  return location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+}
+function updateInstallUI(){
+  const btn=document.getElementById('installBtn');
+  const st=document.getElementById('installStatus');
+  if(!btn||!st)return;
+
+  if(isStandalone()){
+    btn.textContent='✓ APP instalada';
+    btn.disabled=true;
+    st.textContent='Abierta en modo aplicación.';
+    return;
+  }
+
+  if(!secureForPWA()){
+    btn.textContent='Cómo instalar';
+    st.textContent='Primero publica la carpeta completa por HTTPS.';
+    return;
+  }
+
+  if(isIOS()){
+    btn.textContent='Instalar en iPhone';
+    st.textContent='Safari → Compartir → Agregar a pantalla de inicio.';
+    return;
+  }
+
+  if(deferredInstallPrompt){
+    btn.textContent='Instalar APP';
+    st.textContent='Instalación disponible.';
+  }else{
+    btn.textContent='Instalar / Instrucciones';
+    st.textContent='Si Chrome no ofrece instalación, usa menú ⋮ → Instalar aplicación.';
+  }
+}
+
 window.addEventListener('beforeinstallprompt',e=>{
   e.preventDefault();
   deferredInstallPrompt=e;
-  const b=document.getElementById('installBtn'); if(b)b.textContent='Instalar APP';
+  updateInstallUI();
 });
+
 window.addEventListener('appinstalled',()=>{
   deferredInstallPrompt=null;
-  const b=document.getElementById('installBtn'); if(b){b.textContent='✓ APP instalada';b.disabled=true}
+  updateInstallUI();
 });
+
 async function startInstall(){
+  const help=document.getElementById('installHelp');
+  const modal=document.getElementById('installModal');
+
+  if(isStandalone()){
+    alert('XTREME DAMAGE CONTROL ya está instalada en este dispositivo.');
+    return;
+  }
+
+  if(!secureForPWA()){
+    if(help) help.innerHTML=
+      '<b>No se puede instalar desde un archivo HTML descargado.</b><br><br>'+
+      'La dirección actual comienza con <b>'+location.protocol+'</b>. Para que Android/iPhone la reconozca como APP, debes publicar la carpeta completa en una URL <b>https://</b>.<br><br>'+
+      'Después abre ese enlace en Chrome (Android) o Safari (iPhone).';
+    if(modal)modal.classList.add('show');
+    return;
+  }
+
+  if(isIOS()){
+    if(help) help.innerHTML=
+      '<b>iPhone / iPad</b><br>1. Abre esta misma dirección en Safari.<br>'+
+      '2. Pulsa Compartir ⬆.<br>3. Selecciona “Agregar a pantalla de inicio”.<br>'+
+      '4. Pulsa “Agregar”.<br><br>Apple no usa el aviso automático de instalación de Chrome.';
+    if(modal)modal.classList.add('show');
+    return;
+  }
+
   if(deferredInstallPrompt){
     deferredInstallPrompt.prompt();
-    try{await deferredInstallPrompt.userChoice}catch(e){}
+    try{ await deferredInstallPrompt.userChoice; }catch(e){}
     deferredInstallPrompt=null;
-  }else{
-    document.getElementById('installModal').classList.add('show');
+    updateInstallUI();
+    return;
   }
+
+  if(help) help.innerHTML=
+    '<b>Android / Google Chrome</b><br>'+
+    'Si no apareció la ventana automática:<br>1. Pulsa el menú ⋮ de Chrome.<br>'+
+    '2. Selecciona “Instalar aplicación” o “Agregar a pantalla principal”.<br>'+
+    '3. Confirma la instalación.<br><br>'+
+    'La opción solo aparece si la página está publicada por HTTPS y el navegador considera instalable la PWA.';
+  if(modal)modal.classList.add('show');
 }
+
 document.getElementById('installBtn').onclick=startInstall;
 document.getElementById('mobInstall').onclick=startInstall;
-document.getElementById('doInstall').onclick=async()=>{
-  if(deferredInstallPrompt){
-    document.getElementById('installModal').classList.remove('show');
-    await startInstall();
-  }else{
-    document.getElementById('installHelp').innerHTML='<b>Android:</b> Chrome → menú ⋮ → Instalar aplicación / Agregar a pantalla principal.<br><br><b>iPhone:</b> Safari → Compartir ⬆ → Agregar a pantalla de inicio.';
-  }
-};
+document.getElementById('doInstall').onclick=startInstall;
 document.getElementById('closeInstall').onclick=()=>document.getElementById('installModal').classList.remove('show');
-document.getElementById('mobField').onclick=()=>show('field');
-document.getElementById('mobAdmin').onclick=()=>show(admin?'admin':'login');
+
+document.addEventListener('DOMContentLoaded',updateInstallUI);
+setTimeout(updateInstallUI,500);
 
 // Mantiene la navegación inferior coherente
 const originalShow=show;
@@ -400,8 +474,19 @@ show=function(id){
 };
 
 // Registrar Service Worker para trabajo offline / instalación
-if('serviceWorker' in navigator){
-  window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+if('serviceWorker' in navigator && secureForPWA()){
+  window.addEventListener('load',async()=>{
+    try{
+      await navigator.serviceWorker.register('./sw.js');
+      const st=document.getElementById('installStatus');
+      if(st && !isStandalone() && !deferredInstallPrompt && !isIOS()) st.textContent='PWA preparada. Si no aparece instalación, usa el menú de Chrome.';
+    }catch(err){
+      const st=document.getElementById('installStatus');
+      if(st) st.textContent='No fue posible registrar el modo offline en esta dirección.';
+    }
+  });
+}else{
+  window.addEventListener('load',updateInstallUI);
 }
 
 </script>
