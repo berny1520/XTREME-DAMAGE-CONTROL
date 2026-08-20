@@ -183,7 +183,7 @@ th,td{padding:10px;border-bottom:1px solid #2a2a2a;text-align:left;vertical-alig
     <div><label>Nombre de la base</label><input id="baseName" placeholder="XTREME DAMAGE CONTROL"></div>
     <div><label>Nuevo PIN administrador</label><input id="newPin" type="password" inputmode="numeric" maxlength="8" placeholder="4 a 8 dígitos"></div>
     <div><label>Confirmar PIN</label><input id="newPin2" type="password" inputmode="numeric" maxlength="8"></div>
-   </div><div class="row" style="margin-top:12px"><button id="saveCfg" class="btn primary">Guardar configuración</button></div><div id="cfgMsg" class="notice" style="margin-top:10px">El usuario de terreno no tiene acceso a esta sección.</div></div>
+   </div><div class="row" style="margin-top:12px"><button id="saveCfg" class="btn primary">Guardar configuración</button><button id="testBackend" class="btn secondary">🧪 Probar conexión</button></div><div id="cfgMsg" class="notice" style="margin-top:10px">El usuario de terreno no tiene acceso a esta sección.</div></div>
  </section>
 </div>
 
@@ -205,7 +205,7 @@ th,td{padding:10px;border-bottom:1px solid #2a2a2a;text-align:left;vertical-alig
   <div class="row" style="margin-top:14px"><button id="doInstall" class="btn primary">Instalar ahora</button><button id="closeInstall" class="btn secondary">Cerrar</button></div>
  </div>
 </div>
-<section id="pdfReport" style="display:none"></section><div class="footer">XTREME DAMAGE CONTROL · Offline + Base central + Fotos</div>
+<section id="pdfReport" style="display:none"></section><div class="footer">XTREME DAMAGE CONTROL · V8 · Offline + Base central + Fotos</div>
 <script>
 const DBN='XTREME_DAMAGE_CONTROL_DB',STORE='records',CFGN='xtreme_damage_control_cfg'; let db,photos=[],admin=false;
 const $=x=>document.getElementById(x); function localNow(){let d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,16)} $('fecha').value=localNow();
@@ -427,6 +427,35 @@ window.addEventListener('afterprint',()=>{
   document.body.classList.remove('printing-report');
   const rep=$('pdfReport'); if(rep){rep.style.display='none';rep.innerHTML=''}
 });
+
+
+async function probarBackend(){
+  const url=$('syncUrl').value.trim() || cfg().url || '';
+  if(!url){
+    $('cfgMsg').className='notice warn';
+    $('cfgMsg').textContent='Primero pega la URL /exec de Google Apps Script.';
+    return;
+  }
+  $('cfgMsg').className='notice';
+  $('cfgMsg').textContent='Probando conexión con Google Apps Script…';
+  try{
+    const sep=url.includes('?')?'&':'?';
+    const res=await fetch(url+sep+'action=status&t='+Date.now(),{cache:'no-store'});
+    const data=await res.json();
+    if(data.ok){
+      $('cfgMsg').className='notice success';
+      $('cfgMsg').textContent='✓ Backend conectado · '+(data.service||'XTREME DAMAGE CONTROL')+' · '+(data.version||'');
+      const c=cfg(); c.url=url; saveConfig(c);
+    }else{
+      $('cfgMsg').className='notice warn';
+      $('cfgMsg').textContent='El backend respondió con error: '+(data.error||'sin detalle');
+    }
+  }catch(e){
+    $('cfgMsg').className='notice warn';
+    $('cfgMsg').textContent='No se pudo conectar. Revisa que sea una URL /exec publicada como Aplicación web.';
+  }
+}
+$('testBackend').onclick=probarBackend;
 
 // PWA / INSTALACIÓN POR USUARIO - V5
 let deferredInstallPrompt=null;

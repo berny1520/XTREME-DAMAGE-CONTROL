@@ -1,7 +1,7 @@
 {
   "name": "XTREME DAMAGE CONTROL",
   "short_name": "DAMAGE CONTROL",
-  "description": "Control de daños offline con base central, fotos, firma y PDF.",
+  "description": "Control de daños offline con base central, fotos, firma, PDF y sincronización bidireccional.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
