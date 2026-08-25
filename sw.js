@@ -1,4 +1,4 @@
-const CACHE="xtreme-damage-control-v10-final-20260825";
+const CACHE="xtreme-damage-control-v10-2-multifotos-real";
 const CORE=["./","./index.html","./manifest.json","./icon-192.png","./icon-512.png","./xtreme-logo.png"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)));self.skipWaiting();});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==CACHE).map(x=>caches.delete(x)))));self.clients.claim();});

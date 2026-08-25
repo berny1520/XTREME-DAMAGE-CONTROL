@@ -123,7 +123,18 @@ th,td{padding:10px;border-bottom:1px solid #2a2a2a;text-align:left;vertical-alig
    <div class="full"><label>Acción inmediata / Recomendación</label><textarea id="accion" placeholder="Detener equipo, informar mantenimiento, continuar con restricción, aislar, revisar…"></textarea></div>
   </div></div>
 
-  <div class="card"><h3>3 · Registro fotográfico · OBLIGATORIO</h3><input id="fotos" type="file" accept="image/*" capture="environment" multiple required><div id="preview" class="photos"></div><p class="notice warn" style="margin-top:10px"><b>Fotografía obligatoria:</b> no se puede guardar el registro sin al menos 1 fotografía.</p><p class="small">Admite varias fotografías y las comprime para reducir consumo de datos.</p></div>
+  <div class="card"><h3>3 · Registro fotográfico · OBLIGATORIO</h3>
+<div class="row">
+  <button id="takePhotoBtn" type="button" class="btn primary">📷 Tomar foto</button>
+  <button id="galleryBtn" type="button" class="btn secondary">🖼️ Seleccionar varias</button>
+  <span id="photoCounter" class="badge bgreen">0 / 10 fotos</span>
+</div>
+<input id="cameraInput" type="file" accept="image/*" capture="environment" style="display:none">
+<input id="galleryInput" type="file" accept="image/*" multiple style="display:none">
+<div id="preview" class="photos"></div>
+<div class="row" style="margin-top:8px"><button id="clearPhotos" type="button" class="btn secondary">Quitar todas las fotos</button></div>
+<p class="notice warn" style="margin-top:10px"><b>Fotografía obligatoria:</b> no se puede guardar el registro sin al menos 1 fotografía.</p>
+<p class="small">Puedes tomar fotos una por una. Cada nueva foto se agrega a las anteriores. También puedes seleccionar varias desde la galería. Máximo 10 fotografías por registro.</p></div>
   <div class="card"><h3>4 · Firma del operador</h3><canvas id="firma" width="1000" height="320"></canvas><div class="row" style="margin-top:8px"><button id="clearSign" class="btn secondary">Limpiar firma</button></div></div>
   <div class="card"><div class="row"><button id="save" class="btn primary">💾 Guardar registro</button><button id="clear" class="btn secondary">Limpiar formulario</button></div><div id="fieldMsg" class="notice" style="margin-top:12px">El registro se guarda en este dispositivo incluso sin internet y se sincroniza automáticamente al recuperar conexión.</div></div>
  </section>
@@ -162,7 +173,7 @@ th,td{padding:10px;border-bottom:1px solid #2a2a2a;text-align:left;vertical-alig
   <div class="row" style="margin-top:14px"><button id="doInstall" class="btn primary">Instalar ahora</button><button id="closeInstall" class="btn secondary">Cerrar</button></div>
  </div>
 </div>
-<div class="footer">XTREME DAMAGE CONTROL · V10 · Base central + Flota completa</div>
+<div class="footer">XTREME DAMAGE CONTROL · V10.2 · Base central + Flota completa</div>
 <script>
 const XTREME_FLEET_V10 = [{"family": "EQUIPO DE PERFORACIÓN", "name": "JUMBO EPIROC S1D BOOMER", "code": "XTM-JUMBO-133"}, {"family": "EQUIPO DE PERFORACIÓN", "name": "JUMBO EPIROC SIMBA S7D", "code": "XTM-JUMBO-163"}, {"family": "EQUIPO DE PERFORACIÓN", "name": "JUMBO EPIROC S1D BOOMER", "code": "XTM-JUMBO-187"}, {"family": "EQUIPO DE PERFORACIÓN", "name": "JUMBO SANDVIK DD311D", "code": "XTM-JUMBO-587"}, {"family": "LHD", "name": "LHD EPIROC ST1030", "code": "XTM-LHD-033"}, {"family": "LHD", "name": "LHD EPIROC ST1030", "code": "XTM-LHD-043"}, {"family": "MANIPULADOR TELESCÓPICO", "name": "MANIPULADOR TELESCÓPICO JCB 533-105", "code": "XTM-MANI-047"}, {"family": "MANIPULADOR TELESCÓPICO", "name": "MANIPULADOR TELESCÓPICO JCB 533-105", "code": "XTM-MANI-869"}, {"family": "MANIPULADOR TELESCÓPICO", "name": "MANIPULADOR TELESCÓPICO JCB 533-105", "code": "XTM-MANI-160"}, {"family": "MANIPULADOR TELESCÓPICO", "name": "MANIPULADOR TELESCÓPICO JCB 533-105", "code": "XTM-MANI-933"}, {"family": "MANIPULADOR TELESCÓPICO", "name": "MANIPULADOR TELESCÓPICO JCB 533-105", "code": "XTM-MANI-747"}, {"family": "MANIPULADOR TELESCÓPICO", "name": "MANIPULADOR TELESCÓPICO JCB 533-105", "code": "XTM-MANI-336"}, {"family": "MANIPULADOR TELESCÓPICO", "name": "MANIPULADOR TELESCÓPICO JCB 533-105", "code": "XTM-MANI-319"}, {"family": "MANIPULADOR TELESCÓPICO", "name": "MANIPULADOR TELESCÓPICO JCB 533-105", "code": "XTM-MANI-474"}, {"family": "MANIPULADOR TELESCÓPICO", "name": "MANIPULADOR TELESCÓPICO JCB 533-105", "code": "XTM-MANI-512"}, {"family": "MANIPULADOR TELESCÓPICO", "name": "MANIPULADOR TELESCÓPICO JCB 533-105", "code": "XTM-MANI-757"}, {"family": "MANIPULADOR TELESCÓPICO", "name": "MANIPULADOR TELESCÓPICO JCB 533-105", "code": "XTM-MANI-891"}, {"family": "MANIPULADOR TELESCÓPICO", "name": "MANIPULADOR TELESCÓPICO JCB 533-105", "code": "XTM-MANI-660"}, {"family": "MANIPULADOR TELESCÓPICO", "name": "MANIPULADOR TELESCÓPICO JCB 533-105", "code": "XTM-MANI-468"}, {"family": "RETROEXCAVADORA", "name": "RETROEXCAVADORA JCB 3CX", "code": "XTM-RETRO-264"}, {"family": "RETROEXCAVADORA", "name": "RETROEXCAVADORA JCB 3CX", "code": "XTM-RETRO-385"}, {"family": "ROBOSHOT", "name": "ROBOSHOT NORMET ALPHA 30", "code": "XTM-ROBOSHOT-23"}, {"family": "ROBOSHOT", "name": "ROBOSHOT NORMET ALPHA 20", "code": "XTM-ROBOSHOT-04"}, {"family": "MIXER", "name": "MIXER NORMET TORNADO S2", "code": "XTM-MIX-132"}, {"family": "MIXER", "name": "MIXER NORMET TORNADO S2", "code": "XTM-MIX-152"}, {"family": "ACUÑADOR", "name": "ACUÑADOR RESEMIN SCALEMIN HT", "code": "XTM-ACUÑADOR-42"}, {"family": "CAMIONETA EXPLOSIVO", "name": "CAMIONETA EXPLOSIVOS MAXUS T60", "code": "VCTK21"}, {"family": "CAMIONETA", "name": "CAMIONETA MAXUS T60", "code": "VCPR44"}, {"family": "CAMIONETA", "name": "CAMIONETA MAXUS T60", "code": "VCPR23"}, {"family": "CAMIONETA", "name": "CAMIONETA MAXUS T60", "code": "TZWP42"}, {"family": "CAMIONETA", "name": "CAMIONETA MAXUS T60", "code": "VCPR48"}, {"family": "CAMIONETA", "name": "CAMIONETA MAXUS T60", "code": "VCPR38"}, {"family": "CAMIONETA", "name": "CAMIONETA MAXUS T60", "code": "VCPR28"}, {"family": "CAMIONETA", "name": "CAMIONETA MAXUS T60", "code": "VSFC20"}, {"family": "CAMIONETA", "name": "CAMIONETA MAXUS T60", "code": "VSFG47"}, {"family": "CAMIONETA", "name": "CAMIONETA MAXUS T60", "code": "VXKX92"}, {"family": "CAMIONETA", "name": "CAMIONETA MAXUS T60", "code": "VXKX94"}, {"family": "CAMIONETA", "name": "CAMIONETA MAXUS T60", "code": "VXKX97"}, {"family": "CAMIÓN PLANO", "name": "CAMIÓN PLANO VOLKSWAGEN DELIVERY", "code": "VCJR49"}, {"family": "CAMIÓN PLANO", "name": "CAMIÓN PLANO VOLKSWAGEN DELIVERY", "code": "VCJR51"}, {"family": "CAMIÓN PLANO", "name": "CAMIÓN PLANO VOLKSWAGEN DELIVERY", "code": "VRKK96"}, {"family": "CAMIÓN TOLVA", "name": "CAMIÓN TOLVA VOLKSWAGEN DELIVERY", "code": "VCJR47"}, {"family": "CAMIÓN TOLVA", "name": "CAMIÓN TOLVA VOLKSWAGEN DELIVERY", "code": "VRFR69"}, {"family": "BOLTEC", "name": "BOLTEC M", "code": "BOLTEC-M-01"}, {"family": "BROKK", "name": "BROKK / MULTIFUNCIONAL", "code": "BROKK-01"}];
 function initFleet(){
@@ -196,8 +207,37 @@ function p(e){let r=cv.getBoundingClientRect(),t=e.touches?e.touches[0]:e;return
 ['mousedown','touchstart'].forEach(x=>cv.addEventListener(x,s,{passive:false}));['mousemove','touchmove'].forEach(x=>cv.addEventListener(x,m,{passive:false}));['mouseup','mouseleave','touchend'].forEach(x=>cv.addEventListener(x,e));$('clearSign').onclick=()=>ctx.clearRect(0,0,cv.width,cv.height);
 function signBlank(){let d=ctx.getImageData(0,0,cv.width,cv.height).data;for(let i=3;i<d.length;i+=4)if(d[i])return false;return true}
 function compress(f){return new Promise(ok=>{let fr=new FileReader();fr.onload=()=>{let im=new Image();im.onload=()=>{let w=im.width,h=im.height,max=1280;if(w>max){h*=max/w;w=max}let c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);ok(c.toDataURL('image/jpeg',.70))};im.src=fr.result};fr.readAsDataURL(f)})}
-$('fotos').onchange=async ev=>{photos=[];$('preview').innerHTML='';for(let f of [...ev.target.files]){let b=await compress(f);photos.push(b);let im=document.createElement('img');im.src=b;$('preview').appendChild(im)}};
-function reset(){['mina','lugar','familia','equipo','codigo','operador','reporta','danos','accion'].forEach(i=>$(i).value='');$('equipo').innerHTML='<option value="">Primero seleccione familia…</option>';$('fecha').value=localNow();$('estado').value='Operativo';$('severidad').value='Leve';$('fotos').value='';$('preview').innerHTML='';photos=[];ctx.clearRect(0,0,cv.width,cv.height)} $('clear').onclick=reset;
+const MAX_PHOTOS=10;
+function renderPhotos(){
+  const preview=$('preview');
+  preview.innerHTML='';
+  photos.forEach((src,i)=>{
+    const box=document.createElement('div');
+    box.style.cssText='position:relative;flex:0 0 auto';
+    const img=document.createElement('img');
+    img.src=src; img.alt='Fotografía '+(i+1);
+    const del=document.createElement('button');
+    del.type='button'; del.textContent='×'; del.title='Eliminar fotografía';
+    del.style.cssText='position:absolute;right:4px;top:4px;width:30px;height:30px;border-radius:50%;padding:0;border:2px solid #fff;background:#e30613;color:#fff;font-size:20px;font-weight:900;line-height:24px';
+    del.onclick=()=>{photos.splice(i,1);renderPhotos();};
+    box.appendChild(img); box.appendChild(del); preview.appendChild(box);
+  });
+  $('photoCounter').textContent=photos.length+' / '+MAX_PHOTOS+' fotos';
+}
+async function agregarArchivos(files){
+  for(const f of [...files]){
+    if(photos.length>=MAX_PHOTOS) break;
+    photos.push(await compress(f));
+  }
+  renderPhotos();
+  if(photos.length>=MAX_PHOTOS) alert('Máximo '+MAX_PHOTOS+' fotografías por registro.');
+}
+$('takePhotoBtn').onclick=()=>$('cameraInput').click();
+$('galleryBtn').onclick=()=>$('galleryInput').click();
+$('cameraInput').onchange=async ev=>{if(ev.target.files?.length)await agregarArchivos(ev.target.files);ev.target.value='';};
+$('galleryInput').onchange=async ev=>{if(ev.target.files?.length)await agregarArchivos(ev.target.files);ev.target.value='';};
+$('clearPhotos').onclick=()=>{photos=[];$('cameraInput').value='';$('galleryInput').value='';renderPhotos();};
+function reset(){['mina','lugar','familia','equipo','codigo','operador','reporta','danos','accion'].forEach(i=>$(i).value='');$('equipo').innerHTML='<option value="">Primero seleccione familia…</option>';$('fecha').value=localNow();$('estado').value='Operativo';$('severidad').value='Leve';$('cameraInput').value='';$('galleryInput').value='';photos=[];renderPhotos();ctx.clearRect(0,0,cv.width,cv.height)} $('clear').onclick=reset;
 $('save').onclick=async()=>{if(!photos||photos.length===0){fieldMsg.className='notice warn';fieldMsg.textContent='Debes tomar o adjuntar al menos 1 fotografía.';alert('Debes tomar o adjuntar al menos 1 fotografía antes de guardar.');return;}for(let id of ['fecha','mina','lugar','equipo','operador','danos'])if(!$(id).value.trim()){fieldMsg.className='notice warn';fieldMsg.textContent='Complete fecha, mina/proyecto, lugar, equipo, operador y daño/hallazgo.';return}
  let r={id:'CT-'+Date.now(),fecha:fecha.value,mina:mina.value,lugar:lugar.value,turno:turno.value,equipo:equipo.value,codigo:codigo.value,operador:operador.value,reporta:reporta.value,estado:estado.value,severidad:severidad.value,danos:danos.value,accion:accion.value,fotos:[...photos],firma:signBlank()?'':cv.toDataURL('image/png'),sync:false,created:new Date().toISOString(),updated:new Date().toISOString()};
  await put(r); fieldMsg.className='notice success';fieldMsg.textContent='✓ Registro guardado. '+(navigator.onLine?'Sincronización en proceso.':'Quedó pendiente hasta recuperar internet.');reset();await counters();if(navigator.onLine)syncOne(r);
@@ -239,7 +279,7 @@ async function pdfRec(id){
  @page{size:A4;margin:12mm}body{font-family:Arial,sans-serif;color:#151515;margin:0}.head{display:flex;align-items:center;border-bottom:4px solid #e30613;padding-bottom:10px;margin-bottom:14px}.head img{width:145px;max-height:70px;object-fit:contain}.title{margin-left:18px}.title h1{margin:0;font-size:22px}.title p{margin:4px 0;color:#555}.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.box{border:1px solid #bbb;border-radius:6px;padding:8px}.box b{display:block;font-size:10px;color:#666;text-transform:uppercase;margin-bottom:3px}.full{grid-column:1/-1}.photos{display:grid;grid-template-columns:1fr 1fr;gap:10px}.photo{break-inside:avoid;border:1px solid #bbb;padding:6px}.photo img{width:100%;height:230px;object-fit:contain}.sign{max-width:330px;max-height:110px;border-bottom:1px solid #222}.foot{margin-top:18px;font-size:10px;color:#666;text-align:center}.sev{font-weight:bold;color:#b00000}.nosign{padding:20px;border-bottom:1px solid #222;width:300px}@media print{button{display:none}}
  </style></head><body><div class="head"><img src="${logo}"><div class="title"><h1>XTREME DAMAGE CONTROL</h1><p>Informe de daño / hallazgo en terreno</p><b>${htmlEsc(r.id)}</b></div></div>
  <div class="grid"><div class="box"><b>Fecha</b>${htmlEsc(String(r.fecha||'').replace('T',' '))}</div><div class="box"><b>Turno</b>${htmlEsc(r.turno)}</div><div class="box"><b>Mina / Proyecto</b>${htmlEsc(r.mina)}</div><div class="box"><b>Lugar / Sector</b>${htmlEsc(r.lugar)}</div><div class="box"><b>Equipo</b>${htmlEsc(r.equipo)}</div><div class="box"><b>N° / Código</b>${htmlEsc(r.codigo)}</div><div class="box"><b>Operador</b>${htmlEsc(r.operador)}</div><div class="box"><b>Reporta</b>${htmlEsc(r.reporta)}</div><div class="box"><b>Estado</b>${htmlEsc(r.estado)}</div><div class="box"><b>Severidad</b><span class="sev">${htmlEsc(r.severidad)}</span></div><div class="box full"><b>Daño / Hallazgo</b>${htmlEsc(r.danos)}</div><div class="box full"><b>Acción / Recomendación</b>${htmlEsc(r.accion)}</div></div>
- <h3>Evidencia fotográfica (${r.fotos.length})</h3><div class="photos">${fotos}</div><h3>Firma del operador</h3>${firma}<div class="foot">XTREME Mining Ltda. · XTREME DAMAGE CONTROL V10 · Registro ${htmlEsc(r.id)}</div>
+ <h3>Evidencia fotográfica (${r.fotos.length})</h3><div class="photos">${fotos}</div><h3>Firma del operador</h3>${firma}<div class="foot">XTREME Mining Ltda. · XTREME DAMAGE CONTROL V10.2 · Registro ${htmlEsc(r.id)}</div>
  <script>window.onload=()=>setTimeout(()=>window.print(),500)<\/script></body></html>`); w.document.close();
 }
 window.pdfRec=pdfRec;
