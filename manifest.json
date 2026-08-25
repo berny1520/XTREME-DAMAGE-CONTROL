@@ -1,7 +1,7 @@
 {
   "name": "XTREME DAMAGE CONTROL",
   "short_name": "DAMAGE CONTROL",
-  "description": "Control de daños en terreno, evidencia, firma y sincronización offline.",
+  "description": "Control de daños con base central CONTROL TERRENO, offline y sincronización bidireccional.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
