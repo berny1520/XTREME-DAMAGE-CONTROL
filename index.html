@@ -62,7 +62,7 @@ textarea{min-height:100px;resize:vertical}
 canvas{width:100%;height:180px;background:#fff;border:2px dashed #555;border-radius:14px;touch-action:none}
 .login{max-width:470px;margin:38px auto}.login .card{text-align:center;padding:30px;border-top:6px solid var(--red)}
 .pin{font-size:26px;letter-spacing:.22em;text-align:center}
-.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:14px}
+.stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-bottom:14px}
 .stat{background:linear-gradient(180deg,#171717,#0d0d0d);border-radius:16px;padding:15px;border:1px solid #333;box-shadow:0 8px 20px rgba(0,0,0,.30)}
 .stat:before{content:"";display:block;width:34px;height:4px;background:var(--red);border-radius:3px;margin-bottom:9px}.stat b{display:block;color:#fff;font-size:25px}.stat span{font-size:11px;color:var(--muted)}
 .filters{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:8px;margin-bottom:10px}
@@ -79,6 +79,7 @@ th,td{padding:10px;border-bottom:1px solid #2a2a2a;text-align:left;vertical-alig
 .installModal{position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:100;display:none;align-items:center;justify-content:center;padding:18px}.installModal.show{display:flex}
 .installBox{width:min(460px,100%);background:#0d0d0d;border:1px solid #3d3d3d;border-top:5px solid var(--red);border-radius:20px;padding:20px;box-shadow:0 25px 70px rgba(0,0,0,.6)}
 .installBox h3{margin:0 0 8px}.installSteps{font-size:13px;line-height:1.55;color:#c4c4c4}
+@media(max-width:1100px){.stats{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:820px){
  body{padding-bottom:82px}.hero,.grid,.filters{grid-template-columns:1fr}.full{grid-column:auto}.stats{grid-template-columns:repeat(2,1fr)}
  .wrap{padding:11px}.topin{align-items:flex-start}.brandLogo{width:62px;height:50px}.brand h1{font-size:16px}.adminHead{align-items:flex-start;flex-direction:column}
@@ -91,7 +92,7 @@ th,td{padding:10px;border-bottom:1px solid #2a2a2a;text-align:left;vertical-alig
 </head>
 <body>
 <header class="top"><div class="topin">
- <div class="brand"><div class="brandLogo"><img id="headLogo"><span id="headFallback" class="fallback">X</span></div><div><h1>XTREME DAMAGE CONTROL</h1><p>Control de daños · Evidencia · Firma · Sincronización offline · V10 FINAL</p></div></div>
+ <div class="brand"><div class="brandLogo"><img id="headLogo"><span id="headFallback" class="fallback">X</span></div><div><h1>XTREME DAMAGE CONTROL</h1><p>Control de daños · Evidencia · Firma · Sincronización offline · V10.3</p></div></div>
  <div id="conn" class="conn">Estado de red</div>
 </div></header>
 <div class="wrap">
@@ -113,7 +114,7 @@ th,td{padding:10px;border-bottom:1px solid #2a2a2a;text-align:left;vertical-alig
    <div><label>Equipo / N° interno</label><select id="equipo"><option value="">Primero seleccione familia…</option></select></div>
    <div><label>N° / Código equipo</label><input id="codigo" placeholder="Se completa automáticamente" readonly></div>
    <div><label>Operador</label><input id="operador" placeholder="Nombre completo"></div>
-   <div><label>Quien reporta</label><input id="reporta" placeholder="Nombre de quien registra"></div>
+   <div><label>Quién reporta</label><input id="reporta" placeholder="Nombre de quien registra"></div>
   </div></div>
 
   <div class="card"><h3>2 · Condición / Daño</h3><div class="grid">
@@ -143,8 +144,12 @@ th,td{padding:10px;border-bottom:1px solid #2a2a2a;text-align:left;vertical-alig
 
  <section id="admin" class="view">
   <div class="adminHead no-print"><div><div class="kicker">ADMINISTRACIÓN</div><h2>Dashboard consolidado</h2><div id="centralState" class="small">Base central pendiente de actualizar.</div></div><div class="row"><button id="syncBtn" class="btn secondary">🔄 Actualizar base central</button><button id="logout" class="btn danger">Cerrar sesión</button></div></div>
-  <div class="stats"><div class="stat"><b id="kTotal">0</b><span>Total registros</span></div><div class="stat"><b id="kPending">0</b><span>Pendientes sync</span></div><div class="stat"><b id="kCritical">0</b><span>Alta / Crítica</span></div><div class="stat"><b id="kEquipment">0</b><span>Equipos distintos</span></div><div class="stat"><b id="kToday">0</b><span>Ingresos hoy</span></div></div>
-  <div class="card"><h3>Registros de terreno</h3><div class="filters"><input id="search" placeholder="Buscar equipo, operador, mina, lugar…"><select id="fSeverity"><option value="">Todas severidades</option><option>Leve</option><option>Media</option><option>Alta</option><option>Crítica</option></select><select id="fStatus"><option value="">Todos estados</option><option>Operativo</option><option>Operativo con observación</option><option>Detenido</option><option>Fuera de servicio</option></select><input id="fDate" type="date"></div><div class="row no-print" style="margin-bottom:10px"><button id="csvBtn" class="btn secondary">Excel / CSV</button><button id="backupBtn" class="btn secondary">Respaldo JSON</button><button class="btn secondary" onclick="print()">Imprimir / PDF</button></div><div id="table" class="tablewrap"></div></div>
+  <div class="stats"><div class="stat"><b id="kTotal">0</b><span>Total registros</span></div><div class="stat"><b id="kPending">0</b><span>Pendientes sync</span></div><div class="stat"><b id="kCritical">0</b><span>Alta / Crítica</span></div><div class="stat"><b id="kEquipment">0</b><span>Equipos distintos</span></div><div class="stat"><b id="kToday">0</b><span>Ingresos hoy</span></div><div class="stat"><b id="kPeople">0</b><span>Personas que reportan</span><div class="small">Sincronizados · Total</div></div></div>
+  <div class="card"><h3>Registros de terreno</h3><div class="filters"><input id="search" placeholder="Buscar equipo, operador, mina, lugar…"><select id="fSeverity"><option value="">Todas severidades</option><option>Leve</option><option>Media</option><option>Alta</option><option>Crítica</option></select><select id="fStatus"><option value="">Todos estados</option><option>Operativo</option><option>Operativo con observación</option><option>Detenido</option><option>Fuera de servicio</option></select><input id="fDate" type="date"></div><div class="row no-print" style="margin-bottom:10px"><button id="csvBtn" class="btn secondary">Excel / CSV</button><button id="backupBtn" class="btn secondary">Respaldo JSON</button><button class="btn secondary" onclick="print()">Imprimir / PDF</button></div><details style="margin:12px 0;border:1px solid #393939;border-radius:14px;padding:14px;background:#101010">
+<summary style="cursor:pointer;font-weight:700">Participación por persona <span id="whoCounts" style="color:#bff0d4" aria-live="polite"></span></summary>
+<p id="whoNotes" class="small"></p>
+<div class="tablewrap" id="whoRows" style="max-height:320px"></div>
+<p class="small">Se agrupan los nombres de “Quién reporta” sin distinguir mayúsculas, tildes ni espacios repetidos. Solo se cuentan registros sincronizados. El detalle usa los filtros de arriba.</p></details><div id="table" class="tablewrap"></div></div>
   <div class="card"><h3>Configuración PRO</h3><div class="grid">
     <div class="full"><label>Logo corporativo</label><div class="logoUpload"><img id="logoPreview" class="logoPreview"><div style="flex:1"><input id="logoFile" type="file" accept="image/*"><div class="small">Carga el logo una vez; queda guardado localmente en la app.</div></div></div></div>
     <div><label>URL de sincronización Google Apps Script</label><input id="syncUrl" placeholder="https://script.google.com/macros/s/.../exec"></div>
@@ -245,8 +250,31 @@ $('save').onclick=async()=>{if(!photos||photos.length===0){fieldMsg.className='n
 async function counters(){let a=await getAll();pendingField.textContent=a.filter(x=>!x.sync).length}
 function esc(v){return String(v||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function badge(s){return `<span class="badge ${['Alta','Crítica'].includes(s)?'bred':s==='Media'?'bamber':'bgreen'}">${esc(s)}</span>`}
-async function filtered(){let a=await getAll(),q=search.value.toLowerCase(),sev=fSeverity.value,st=fStatus.value,dt=fDate.value;return a.filter(r=>(!q||[r.equipo,r.codigo,r.operador,r.reporta,r.mina,r.lugar,r.danos].join(' ').toLowerCase().includes(q))&&(!sev||r.severidad===sev)&&(!st||r.estado===st)&&(!dt||r.fecha.slice(0,10)===dt))}
-async function render(){let a=await getAll();kTotal.textContent=a.length;kPending.textContent=a.filter(x=>!x.sync).length;kCritical.textContent=a.filter(x=>['Alta','Crítica'].includes(x.severidad)).length;kEquipment.textContent=new Set(a.map(x=>x.equipo+'|'+x.codigo)).size;let d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());let today=d.toISOString().slice(0,10);kToday.textContent=a.filter(x=>x.fecha.slice(0,10)===today).length;let f=await filtered();table.innerHTML=f.length?`<table><thead><tr><th>Fecha</th><th>Mina / Lugar</th><th>Equipo</th><th>Operador</th><th>Estado</th><th>Severidad</th><th>Daño</th><th>Fotos</th><th>Sync</th><th>Acción</th></tr></thead><tbody>${f.map(r=>`<tr><td>${esc(r.fecha.replace('T',' '))}</td><td><b>${esc(r.mina)}</b><br>${esc(r.lugar)}</td><td><b>${esc(r.equipo)}</b><br>${esc(r.codigo)}</td><td>${esc(r.operador)}<br><span class="small">Reporta: ${esc(r.reporta)}</span></td><td>${esc(r.estado)}</td><td>${badge(r.severidad)}</td><td>${esc(r.danos)}</td><td>${r.fotoCount ?? (r.fotos?.length||0)}</td><td>${r.sync?'✅':'⏳'}</td><td><button class="btn secondary" onclick="pdfRec('${r.id}')">📄 PDF</button> <button class="btn secondary" onclick="editRec('${r.id}')">Editar</button></td></tr>`).join('')}</tbody></table>`:'<div style="padding:28px;text-align:center;color:#7890a4">Sin registros para mostrar.</div>';await counters()}
+function peopleStats(records){
+ const groups=new Map();let missing=0,total=0;
+ for(const r of records){
+   if(!r.sync)continue;
+   total++;
+   const name=String(r.reporta??'').trim().replace(/\s+/g,' ').toLocaleUpperCase('es');
+   const key=name.normalize('NFD').replace(/[\u0301\u0308]/g,'').normalize('NFC');
+   if(!/[A-ZÑ]/.test(key)||['SIN NOMBRE','SIN INFORMACION','SIN DATOS','SIN DATO','NO APLICA','N/A','S/N','S/I','NULL','UNDEFINED','NO INFORMA'].includes(key)){missing++;continue}
+   const person=groups.get(key)||{name,count:0,last:''};
+   person.count++;const day=String(r.fecha||'').slice(0,10);
+   if(day>person.last)person.last=day;
+   groups.set(key,person);
+ }
+ return {total,missing,groups};
+}
+function showPeople(all,visible){
+ const {total,missing,groups}=peopleStats(visible);
+ $('kPeople').textContent=peopleStats(all).groups.size;
+ $('whoCounts').textContent=' · '+groups.size+' '+(groups.size===1?'persona':'personas');
+ $('whoNotes').textContent=total+' reportes sincronizados · '+missing+' sin identificar · '+'Pendientes: '+(visible.length-total);
+ const sorted=[...groups.values()].sort((a,b)=>b.count-a.count||a.name.localeCompare(b.name,'es'));
+ $('whoRows').innerHTML=sorted.length?'<table style="min-width:300px"><thead><tr><th>Quién reporta</th><th>Reportes</th><th>Último registro</th></tr></thead><tbody>'+sorted.map(p=>'<tr><td>'+esc(p.name)+'</td><td><b>'+p.count+'</b></td><td>'+esc(p.last.split('-').reverse().join('-'))+'</td></tr>').join('')+'</tbody></table>':'<p style="padding:10px">Sin personas identificadas para esta selección.</p>';
+}
+async function filtered(records){let a=records||await getAll(),q=search.value.toLowerCase(),sev=fSeverity.value,st=fStatus.value,dt=fDate.value;return a.filter(r=>(!q||[r.equipo,r.codigo,r.operador,r.reporta,r.mina,r.lugar,r.danos].join(' ').toLowerCase().includes(q))&&(!sev||r.severidad===sev)&&(!st||r.estado===st)&&(!dt||r.fecha.slice(0,10)===dt))}
+async function render(){let a=await getAll();kTotal.textContent=a.length;kPending.textContent=a.filter(x=>!x.sync).length;kCritical.textContent=a.filter(x=>['Alta','Crítica'].includes(x.severidad)).length;kEquipment.textContent=new Set(a.map(x=>x.equipo+'|'+x.codigo)).size;let d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());let today=d.toISOString().slice(0,10);kToday.textContent=a.filter(x=>x.fecha.slice(0,10)===today).length;let f=await filtered(a);showPeople(a,f);table.innerHTML=f.length?`<table><thead><tr><th>Fecha</th><th>Mina / Lugar</th><th>Equipo</th><th>Operador</th><th>Estado</th><th>Severidad</th><th>Daño</th><th>Fotos</th><th>Sync</th><th>Acción</th></tr></thead><tbody>${f.map(r=>`<tr><td>${esc(r.fecha.replace('T',' '))}</td><td><b>${esc(r.mina)}</b><br>${esc(r.lugar)}</td><td><b>${esc(r.equipo)}</b><br>${esc(r.codigo)}</td><td>${esc(r.operador)}<br><span class="small">Reporta: ${esc(r.reporta)}</span></td><td>${esc(r.estado)}</td><td>${badge(r.severidad)}</td><td>${esc(r.danos)}</td><td>${r.fotoCount ?? (r.fotos?.length||0)}</td><td>${r.sync?'✅':'⏳'}</td><td><button class="btn secondary" onclick="pdfRec('${r.id}')">📄 PDF</button> <button class="btn secondary" onclick="editRec('${r.id}')">Editar</button></td></tr>`).join('')}</tbody></table>`:'<div style="padding:28px;text-align:center;color:#7890a4">Sin registros para mostrar.</div>';await counters()}
 ['search','fSeverity','fStatus','fDate'].forEach(i=>$(i).addEventListener('input',()=>render()));
 
 async function getRecordWithMedia(id){
